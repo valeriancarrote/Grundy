@@ -15,6 +15,7 @@ class GrundyRecBasic {
     /**
      * Main method of the program
      */
+    long cpt = 0;
     void principal() {
         testPlayToWin();
 		testFirstSplit();
@@ -83,7 +84,7 @@ class GrundyRecBasic {
      * @return 		true if the game configuration is a losing one, false otherwise
      */
     boolean isConfigALosingOne(ArrayList<Integer> jeu) {
-	
+        cpt ++;
         boolean ret = true; // par défaut la configuration est perdante
 		
         if (jeu == null) {
