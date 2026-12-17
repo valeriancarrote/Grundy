@@ -19,6 +19,10 @@ class GrundyRecBasic {
         testPlayToWin();
 		testFirstSplit();
 		testNext();
+
+        ArrayList<Integer>jeu =new ArrayList<>();
+        jeu.add(6);
+        this.jouerPartie(jeu, true);
     }
 	
     /**
@@ -502,4 +506,55 @@ class GrundyRecBasic {
         }
     }
 
+
+    void jouerPartie(ArrayList<Integer>jeu,boolean humainCom){
+        if(jeu == null || jeu.isEmpty()){
+            System.err.println("jouerContreLeBot : le parametre jeu est invalide");
+        }
+        else{
+            while (isPossible(jeu)) {
+                System.out.println("\nTas : " + jeu);
+                if(humainCom){
+                    tourHumain(jeu);
+                }
+                else{
+                    tourBot(jeu);
+                }
+                humainCom = !humainCom;//pour changer de joueur
+            }
+            System.out.println("Fin : "+jeu);
+            if(humainCom == true) System.out.println("Humain");
+            else System.out.println("Bot");
+        }
+    }
+
+
+    void tourHumain(ArrayList<Integer>jeu){
+        boolean ok = false;
+        while (!ok) {
+            int idx = SimpleInput.getInt("Index du tas : ");
+            int part = SimpleInput.getInt("Taille a separer : ");
+
+            if(idx>=0 && idx<jeu.size()){
+                int tas = jeu.get(idx);
+                if(tas >2 && part >0 && part<tas && 2*part !=tas){
+                    removing(jeu,idx,part);
+                    ok =true;
+                }
+            }
+            if(!ok){
+                System.err.println("Coup invalide, reessaie");
+            }
+        }
+    }
+
+    void tourBot(ArrayList<Integer>jeu){
+        if(!playToWin(jeu)){
+            ArrayList<Integer>essai = new ArrayList<>();
+            firstSplit(jeu,essai);
+            jeu.clear();
+            jeu.addAll(essai);
+        }
+        System.out.println("Le bot a jouer : "+jeu);
+    }
 }
