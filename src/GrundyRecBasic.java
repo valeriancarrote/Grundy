@@ -21,7 +21,8 @@ class GrundyRecBasic {
 		testNext();
 
         ArrayList<Integer>jeu =new ArrayList<>();
-        jeu.add(6);
+        int taille = SimpleInput.getInt("Donnez la taille du tas de depart");
+        jeu.add(6);//taille du tas de depart
         this.jouerPartie(jeu, true);
     }
 	
