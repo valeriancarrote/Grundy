@@ -570,5 +570,8 @@ class GrundyRecBasic {
             if(humainCom == true) System.out.println("Humain");
             else System.out.println("Bot");
         }
+
+        void testConfigWinsEfficiency(){}
     }
+
 }
