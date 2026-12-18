@@ -22,9 +22,10 @@ class GrundyRecBasic {
 		testNext();
 
         ArrayList<Integer>jeu =new ArrayList<>();
-        int taille = SimpleInput.getInt("Donnez la taille du tas de depart");
+        int taille = SimpleInput.getInt("Donnez la taille du tas de depart : ");
         jeu.add(taille);//taille du tas de depart
-        this.jouerPartie(jeu, true);
+        System.out.println(jeu);
+        jouerPartie(jeu, true);
     }
 	
     /**
@@ -538,7 +539,7 @@ class GrundyRecBasic {
             int part = SimpleInput.getInt("Taille a separer : ");
 
             if(idx>=0 && idx<jeu.size()){
-                int tas = jeu.get(idx);
+                int tas = jeu.get(idx);//recupere le nombre d'element dans le tas
                 if(tas >2 && part >0 && part<tas && 2*part !=tas){
                     removing(jeu,idx,part);
                     ok =true;
@@ -552,10 +553,25 @@ class GrundyRecBasic {
 
     void tourBot(ArrayList<Integer>jeu){
         if(!playToWin(jeu)){
-            ArrayList<Integer>essai = new ArrayList<>();
-            firstSplit(jeu,essai);
-            jeu.clear();
-            jeu.addAll(essai);
+            int part,idx;
+            int tas;
+            int min = 0;
+            int max = jeu.size()-1;
+            boolean ok=false;
+            while (!ok) {
+                idx = (int)(Math.random() * (max - min + 1)) + min;
+
+                tas = jeu.get(idx);
+
+                part = (int)(Math.random() * (tas +1));
+                if(idx>=0 && idx<jeu.size()){
+                    if(tas >2 && part >0 && part<tas && 2*part !=tas){
+                        removing(jeu,idx,part);
+                        ok =true;
+                    }
+                }
+            }
+            
         }
         System.out.println("Le bot a jouer : "+jeu);
     }
