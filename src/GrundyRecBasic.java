@@ -511,9 +511,10 @@ class GrundyRecBasic {
 
     
     /**
-     * 
-     * @param jeu
-     * @param humainCom
+     * theGame () 
+     * This methdod allow humain to play with the bot
+     * @param jeu game board
+     * @param humainCom true if the humain will begin or false if the bot begin  
     */
     void theGame(ArrayList<Integer>jeu,boolean humainCom){
         if(jeu == null || jeu.isEmpty()){
