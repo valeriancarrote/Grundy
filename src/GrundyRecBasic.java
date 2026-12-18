@@ -509,6 +509,7 @@ class GrundyRecBasic {
         }
     }
 
+    
     /**
      * 
      * @param jeu
@@ -521,11 +522,46 @@ class GrundyRecBasic {
         else{
             while (isPossible(jeu)) {
                 System.out.println("\nTas : " + jeu);
-                if(humainCom){
-                    tourHumain(jeu);
+                if(humainCom){//le tour de l'humain
+                    boolean ok = false;
+                    while (!ok) {
+                        int idx = SimpleInput.getInt("Index du tas : ");
+                        int part = SimpleInput.getInt("Taille a separer : ");
+
+                        if(idx>=0 && idx<jeu.size()){
+                            int tas = jeu.get(idx);//recupere le nombre d'element dans le tas
+                            if(tas >2 && part >0 && part<tas && 2*part !=tas){
+                                removing(jeu,idx,part);
+                                ok =true;
+                            }
+                        }
+                        if(!ok){//Si le coup est invalide
+                            System.err.println("Coup invalide, reessaie");
+                        }
+                    }
                 }
                 else{
-                    tourBot(jeu);
+                    if(!playToWin(jeu)){
+                        int part,idx;
+                        int tas;
+                        int min = 0;
+                        int max = jeu.size()-1;
+                        boolean ok=false;
+                        while (!ok) {
+                            idx = (int)(Math.random() * (max - min + 1)) + min;
+
+                            tas = jeu.get(idx);
+
+                            part = (int)(Math.random() * (tas +1));
+                            if(idx>=0 && idx<jeu.size()){
+                                if(tas >2 && part >0 && part<tas && 2*part !=tas){
+                                    removing(jeu,idx,part);
+                                    ok =true;
+                                }
+                            }
+                        }
+                    }
+                    System.out.println("Le bot a jouer : "+jeu);
                 }
                 humainCom = !humainCom;//pour changer de joueur
             }
@@ -533,49 +569,5 @@ class GrundyRecBasic {
             if(humainCom == true) System.out.println("Humain");
             else System.out.println("Bot");
         }
-    }
-
-
-    void tourHumain(ArrayList<Integer>jeu){
-        boolean ok = false;
-        while (!ok) {
-            int idx = SimpleInput.getInt("Index du tas : ");
-            int part = SimpleInput.getInt("Taille a separer : ");
-
-            if(idx>=0 && idx<jeu.size()){
-                int tas = jeu.get(idx);//recupere le nombre d'element dans le tas
-                if(tas >2 && part >0 && part<tas && 2*part !=tas){
-                    removing(jeu,idx,part);
-                    ok =true;
-                }
-            }
-            if(!ok){//Si le coup est invalide
-                System.err.println("Coup invalide, reessaie");
-            }
-        }
-    }
-
-    void tourBot(ArrayList<Integer>jeu){
-        if(!playToWin(jeu)){
-            int part,idx;
-            int tas;
-            int min = 0;
-            int max = jeu.size()-1;
-            boolean ok=false;
-            while (!ok) {
-                idx = (int)(Math.random() * (max - min + 1)) + min;
-
-                tas = jeu.get(idx);
-
-                part = (int)(Math.random() * (tas +1));
-                if(idx>=0 && idx<jeu.size()){
-                    if(tas >2 && part >0 && part<tas && 2*part !=tas){
-                        removing(jeu,idx,part);
-                        ok =true;
-                    }
-                }
-            }
-        }
-        System.out.println("Le bot a jouer : "+jeu);
     }
 }
