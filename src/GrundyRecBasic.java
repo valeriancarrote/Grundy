@@ -25,7 +25,7 @@ class GrundyRecBasic {
         int taille = SimpleInput.getInt("Donnez la taille du tas de depart : ");
         jeu.add(taille);//taille du tas de depart
         System.out.println(jeu);
-        jouerPartie(jeu, true);
+        theGame(jeu, true);
     }
 	
     /**
@@ -509,8 +509,12 @@ class GrundyRecBasic {
         }
     }
 
-
-    void jouerPartie(ArrayList<Integer>jeu,boolean humainCom){
+    /**
+     * 
+     * @param jeu
+     * @param humainCom
+    */
+    void theGame(ArrayList<Integer>jeu,boolean humainCom){
         if(jeu == null || jeu.isEmpty()){
             System.err.println("jouerContreLeBot : le parametre jeu est invalide");
         }
@@ -545,7 +549,7 @@ class GrundyRecBasic {
                     ok =true;
                 }
             }
-            if(!ok){
+            if(!ok){//Si le coup est invalide
                 System.err.println("Coup invalide, reessaie");
             }
         }
@@ -571,7 +575,6 @@ class GrundyRecBasic {
                     }
                 }
             }
-            
         }
         System.out.println("Le bot a jouer : "+jeu);
     }
